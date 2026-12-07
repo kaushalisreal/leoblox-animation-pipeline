@@ -1,0 +1,57 @@
+{
+  "fps": 60,
+  "shots": [
+    {
+      "id": "S01", "start": 1, "end": 109,
+      "voice_over": "Use the opening cue from the finished Golden Pencil cut.",
+      "story_change": "Leo introduces the glowing pencil as the object the viewer should follow.",
+      "emotion": "Proud excitement. Leo smiles with his eyes open and his posture relaxed as he presents it.",
+      "observable_action": "Leo holds the pencil on screen left while the tip and rising sparks draw attention to it.",
+      "viewer_focus": "The pencil tip, then Leo's smile.",
+      "framing": "Cam_S01. Low, mostly frontal vertical shot with Leo and the pencil framed against the school.",
+      "camera_reason": "The upward angle gives the pencil scale and leaves enough context to establish the setting.",
+      "continuity": "Keep the pencil to the left of Leo's face as the cut goes closer.",
+      "sound": "Use the finished mix for the opening VO and pencil reveal.",
+      "beats": [{"name": "pencil_display", "frame": 8}, {"name": "smile_and_sparks", "frame": 54}]
+    },
+    {
+      "id": "S02", "start": 109, "end": 189,
+      "voice_over": "Use the matching cue from the finished Golden Pencil cut.",
+      "story_change": "The audience gets a closer look at Leo's delight and the unusual pencil.",
+      "emotion": "Delight. The open smile, wide eyes, and raised gaze carry the reaction.",
+      "observable_action": "The pencil stays upright in the foreground. Leo smiles beside it while sparks move around the tip and face.",
+      "viewer_focus": "Read the oversized pencil first, then Leo's eyes and mouth.",
+      "framing": "Cam_S02. Pencil on screen left in the foreground, with Leo's face visible on the right.",
+      "camera_reason": "The tighter angle gives the prop presence and holds long enough for Leo's expression to register.",
+      "continuity": "Carry the pencil through the cut from presentation to the tip working on paper.",
+      "sound": "Use the finished VO timing and pencil effects from this cut.",
+      "beats": [{"name": "foreground_pencil", "frame": 116}, {"name": "read_the_smile", "frame": 149}]
+    },
+    {
+      "id": "S03", "start": 189, "end": 242,
+      "voice_over": "Use the matching cue from the finished Golden Pencil cut.",
+      "story_change": "A pencil stroke becomes the cause of the car reveal.",
+      "emotion": "Anticipation. The face is outside the insert, so the trace and the lift of the pencil carry the beat.",
+      "observable_action": "The glowing pencil tip traces a car on the notebook. The shape becomes readable before the next cut.",
+      "viewer_focus": "The pencil tip and where it touches the paper.",
+      "framing": "Cam_S03. Oblique overhead insert of the notebook and pencil tip.",
+      "camera_reason": "The high angle keeps contact and the developing shape clear in the same frame.",
+      "continuity": "Connect the car silhouette on paper to the red car in the following shot.",
+      "sound": "Review the drawing cue and buildup against the cut to the car.",
+      "beats": [{"name": "tip_on_paper", "frame": 195}, {"name": "car_shape_reads", "frame": 216}, {"name": "spark_release", "frame": 238}]
+    },
+    {
+      "id": "S04", "start": 242, "end": 331,
+      "voice_over": "Use the matching cue from the finished Golden Pencil cut.",
+      "story_change": "The drawn car becomes real and the payoff lands on the school roof.",
+      "emotion": "Surprise. The foreground character looks up and raises his hands, with wide eyes and an open mouth.",
+      "observable_action": "The red car tumbles down, reaches the roof, and triggers a debris burst behind the character's reaction.",
+      "viewer_focus": "Follow the red car against the sky, then the roof impact and the reaction below it.",
+      "framing": "Cam_S04. The view starts on the airborne car and follows it down to include the roof and foreground reaction.",
+      "camera_reason": "Following the descent connects the car's path to the impact. Keeping the character in frame sells its scale.",
+      "continuity": "Pay off S03's drawing with the same recognizable car shape before cutting back to the pencil.",
+      "sound": "Use the finished mix for the descent, impact, and reaction beat.",
+      "beats": [{"name": "car_in_sky", "frame": 252}, {"name": "roof_impact", "frame": 288}, {"name": "reaction_and_debris", "frame": 307}]
+    }
+  ]
+}

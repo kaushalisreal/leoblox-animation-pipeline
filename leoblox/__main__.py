@@ -25,7 +25,7 @@ def main():
     brief.add_argument("--inventory", type=Path, required=True)
     brief.add_argument("--out", type=Path, required=True)
     brief.add_argument("--look-reference", default="golden_pencil_opening",
-                       help="Graphics reference (defaults to the first three Golden Pencil shots)")
+                       help="Graphics reference (defaults to the first four Golden Pencil shots)")
     brief.add_argument("--action-reference", action="append", help="Action reference ID. Repeat to select multiple sets.")
     brief.add_argument("--reference-catalog", type=Path,
                        default=Path(__file__).resolve().parents[1] / "examples" / "look-references.json")
@@ -37,6 +37,7 @@ def main():
         if command in {"audit", "build", "preview"}:
             item.add_argument("--plan", type=Path, required=True)
         if command == "preview":
+            item.add_argument("--shot", help="Preview one shot from a plan spanning multiple scene files")
             item.add_argument("--percent", type=int, default=35, choices=range(10, 101), metavar="10–100")
             item.add_argument("--motion", action="store_true", help="Render contiguous frame sequences for motion review")
             item.add_argument("--ffmpeg", default="ffmpeg")
@@ -55,11 +56,12 @@ def main():
         context = {"script": args.script.read_text(encoding="utf-8-sig"), "voice_over": cues,
                    "scene": {k: v for k, v in inventory.items() if k not in {"look", "external_libraries"}}}
         catalog = load(args.reference_catalog)["reference_sets"]
-        graphics = {item["id"]: item for item in catalog if item["purpose"] == "graphics"}
-        actions = {item["id"]: item for item in catalog if item["purpose"] == "action"}
+        graphics = {item["id"]: item for item in catalog if "graphics" in item.get("purposes", [item.get("purpose")])}
+        actions = {item["id"]: item for item in catalog if "action" in item.get("purposes", [item.get("purpose")])}
         if args.look_reference not in graphics:
             parser.error(f"Choose a graphics reference from {', '.join(graphics)}")
-        action_ids = args.action_reference or list(actions)
+        primary = [args.look_reference] if args.look_reference in actions else []
+        action_ids = args.action_reference or primary + [key for key in actions if key not in primary]
         if any(key not in actions for key in action_ids):
             parser.error(f"Choose action references from {', '.join(actions)}")
         context["look_reference"] = graphics[args.look_reference]
@@ -67,7 +69,9 @@ def main():
         write(args.out, context)
         return 0
     if getattr(args, "plan", None) is not None:
-        validate(load(args.plan))
+        plan = validate(load(args.plan))
+        if getattr(args, "shot", None) and not any(s["id"] == args.shot for s in plan["shots"]):
+            parser.error(f"Shot {args.shot!r} is absent from the plan")
     if args.command == "validate":
         print(f"Valid plan: {args.plan}")
         return 0
@@ -86,12 +90,15 @@ def main():
         value = getattr(args, name, None)
         if value is not None:
             command.append(str(value.resolve() if isinstance(value, Path) else int(value)))
+    if getattr(args, "shot", None):
+        command.append(args.shot)
     if args.command == "preview" and args.motion and not shutil.which(args.ffmpeg):
         parser.error("FFmpeg is required for preview --motion")
     result = subprocess.run(command, check=False)
     if result.returncode == 0 and args.command == "preview" and args.motion:
-        plan = load(args.plan)
         for shot in plan["shots"]:
+            if args.shot and shot["id"] != args.shot:
+                continue
             folder = args.out / shot["id"]
             subprocess.run([args.ffmpeg, "-v", "error", "-y", "-framerate", str(plan["fps"]),
                             "-i", str(folder / "frame_%05d.png"), "-frames:v", str(shot["end"] - shot["start"]),

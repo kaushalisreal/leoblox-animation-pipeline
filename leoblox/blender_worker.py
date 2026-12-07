@@ -358,6 +358,9 @@ def main(args):
         write(out, dict(passed=not changed, changed=changed))
         return 2 if changed else 0
     plan = validate(load(rest[0]))
+    if command == "preview" and len(rest) > 3:
+        plan["shots"] = [shot for shot in plan["shots"] if shot["id"] == rest[3]]
+        require(plan["shots"], f"Shot {rest[3]!r} is absent from the plan")
     require(math.isclose(plan["fps"], scene.render.fps / scene.render.fps_base, abs_tol=0.001),
             "Plan FPS does not match the Blender scene")
     require(all(scene.frame_start <= shot["start"] < shot["end"] <= scene.frame_end + 1 for shot in plan["shots"]),

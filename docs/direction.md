@@ -20,7 +20,7 @@ Use the voice-over transcript with production timings. Keep the Hindi or English
 
 ## Prompt for Claude
 
-Supply the generated local brief, this document, and `examples/plaza.json`. Use this prompt with the assistant you use for directing.
+Supply the generated local brief, this document, and `examples/golden-pencil-opening.json`. Use this prompt with the assistant you use for directing.
 
 > Use the attached brief to draft one valid shot plan as JSON in the example's format. Every shot must have one primary story change and a visible proof of it. Infer the character's intention from the surrounding script, then show it in an observable pose, look, motion, or reaction. Time the action against the actual VO cues. Specify the cut, focal subject, framing, reason for camera movement, screen direction across the cut, and sound beats. Favor clarity when multiple things happen on one voice line. Use only rig, object, and camera names in the inventory. Propose a check for each vital contact or framing beat. For a first pass, preserve existing scene cameras and keep pose, camera, and reach overrides absent until you have audit or preview evidence. Return the JSON and a short explanation of which moments need visual review.
 

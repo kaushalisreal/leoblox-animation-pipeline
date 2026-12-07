@@ -6,7 +6,22 @@ Build, direct, and review Roblox-style shots in Blender using your existing R15 
 
 - Python 3.10 or later. Blender 5.2 verified with its bundled NumPy. Use FFmpeg for optional motion previews.
 - Assemble the character in your existing workflow. Start with the Roblox skin, hair meshes, and clothes textures you use for the character. Apply your existing Blender rig and face library, and save one prepared scene per lighting setup. Keep original assets, face tools, and scene files locally. Use Blender's **File → External Data → Report Missing Files** and pack or resolve the textures before rendering.
-- Use the first three Golden Pencil parking-lot shots from the finished cut for graphics and lighting. Use the Elemental Power opening and plaza shots for action and camera direction. [Reference guide](docs/look-references.md)
+- Use Golden Pencil shots 1–4 for graphics, lighting, actions, camera angles, and expressions. The Elemental Power hook and plaza are additional action references. [Reference guide](docs/look-references.md)
+
+## Preview the Golden Pencil example
+
+```powershell
+$blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+$golden = 'C:/path/to/Golden_Pencil_All_81_Shots_1080p60/scenes_anim'
+$catalog = Get-Content -Raw examples/look-references.json | ConvertFrom-Json
+$opening = $catalog.reference_sets | Where-Object id -eq 'golden_pencil_opening'
+foreach ($shot in $opening.shots) {
+    python -m leoblox preview --blender $blender --blend (Join-Path $golden $shot.file) --plan $opening.direction_plan --shot $shot.id --out "build/golden/$($shot.id)"
+    if ($LASTEXITCODE -ne 0) { throw "Preview failed for $($shot.id)" }
+}
+```
+
+The [shot plan](examples/golden-pencil-opening.json) identifies the visible performance and camera choice frame by frame. Use the finished Golden Pencil cut for the approved appearance and sound. The commands render each `.blend` with its saved camera and render engine for an editable-scene review.
 
 ## Preview the Elemental Power opening action reference
 
@@ -48,7 +63,7 @@ python -m leoblox inspect --blender $blender --blend $scene --out build/project/
 python -m leoblox brief --script local/script.txt --cues build/project/cues.json --inventory build/project/source.json --out build/project/director.json
 ```
 
-Open this repo in Claude Code so it picks up `CLAUDE.md`, then point it at `director.json`, [the directing workflow](docs/direction.md), and [the opening hook shot plan](examples/elemental-hook.json). The brief defaults to Golden Pencil for graphics and includes the two action reference sets. Attach Golden Pencil frames for visual matching. See [research and sources](docs/research.md) and [the plaza contact test](docs/plaza-pilot.md).
+Open this repo in Claude Code so it picks up `CLAUDE.md`, then point it at `director.json`, [the directing workflow](docs/direction.md), and [the Golden Pencil opening plan](examples/golden-pencil-opening.json). The brief includes Golden Pencil first for graphics and performance. Attach the finished opening for visual matching. See [research and sources](docs/research.md) and [the plaza contact test](docs/plaza-pilot.md).
 
 ## Plan fields and limits
 
