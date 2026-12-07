@@ -5,7 +5,7 @@ Build, direct, and review Roblox-style shots in Blender using your existing R15 
 ## Setup
 
 - Python 3.10 or later. Blender 5.2 verified with its bundled NumPy. Use FFmpeg for optional motion previews.
-- Assemble the character in your existing workflow. Start with the Roblox skin, hair meshes, and clothes textures you use for the character. Apply your existing Blender rig and face library, and save one prepared scene per lighting setup. Keep original assets, face tools, and scene files locally. Use Blender's **File → External Data → Report Missing Files** and pack or resolve the textures before rendering.
+- Assemble the character with the Roblox Avatar Marketplace items and PaintRig-InfEdit face layers. The asset guide lists Leo's exact shirt, pants, and hair IDs and the Golden Pencil face recipe. Pack or resolve the textures in the prepared Blender scene. [Character and expression sources](docs/character-assets.md)
 - Use Golden Pencil shots 1–4 for graphics, lighting, actions, camera angles, and expressions. The Elemental Power hook and plaza are additional action references. [Reference guide](docs/look-references.md)
 
 ## Preview the Golden Pencil example
