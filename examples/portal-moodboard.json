@@ -1,0 +1,67 @@
+{
+  "title": "Portal reveal for a LeoBlox short",
+  "story_intent": "An ordinary school corridor turns unfamiliar when a doorway-sized seam opens. The viewer should see the opening, Leo's reaction, and an unmistakable step across the threshold.",
+  "look_reference": "golden_pencil_opening",
+  "references": [
+    {
+      "id": "solo-gate",
+      "work": "Solo Leveling · Episode 8",
+      "source_url": "https://www.ggwp.id/entertainment/anime-manga/solo-leveling-episode-8-00-1qtc2-v8zj8v",
+      "visual_url": "https://image.ggwp.id/post/20250305/Solo-Leveling-episode-8-640x360.jpg",
+      "frame_or_image": "Episode article lead still showing the raid group at the gate.",
+      "observation": "The bright opening reads as a single shape behind a group of much smaller figures. The figures give the effect a clear scale.",
+      "application": "Hold a three-quarter wide with Leo at one edge of the opening and a visible patch of floor between him and the threshold."
+    },
+    {
+      "id": "pixar-threshold",
+      "work": "Monsters, Inc. · Door vault",
+      "source_url": "https://www.sensacine.com/peliculas/pelicula-26862/fotos/detalle/?cmediafile=20351658",
+      "visual_url": "https://es.web.img3.acsta.net/r_1280_720/medias/nmedia/18/63/50/22/20351658.jpg",
+      "frame_or_image": "Gallery image 26, with the characters clinging to a single door in the vault.",
+      "observation": "A single, recognizable door stays legible among rows of other doors. The characters' placement makes this particular threshold the point of attention.",
+      "application": "Use one solid rectangular threshold and give Leo a clear place to brace, touch, and step. The opening itself can stay visually simple."
+    },
+    {
+      "id": "endgame-edge",
+      "work": "Avengers: Endgame · Portal VFX still",
+      "source_url": "https://geektyrant.com/news/vfx-images-from-avengers-endgame-show-giant-ant-man-cap-in-action-and-more",
+      "visual_url": "https://images.squarespace-cdn.com/content/v1/51b3dc8ee4b051b96ceb10de/1559175540559-ZAAPEMY9V15872EH7L4Z/endgame%2Bvfx5.jpg",
+      "frame_or_image": "Image 5 in the VFX still gallery.",
+      "observation": "The particles trace the boundaries of the gateways. The bright edging helps their silhouettes register at several scales.",
+      "application": "Trace the opening with a few pale-gold chips that travel along its edge, leaving the center visible for the crossing."
+    }
+  ],
+  "design": {
+    "silhouette": "Two offset, stepped planes pull apart into a tall, squared opening with a thick lower sill that can be stepped over.",
+    "materials_and_color": "Use matte slate-blue faces, a thin warm-gold seam and a glimpse of cool tiles beyond the opening. Keep the edges and surfaces blocky.",
+    "motion": "A seam rises from the floor, the two planes slide apart in one clean movement, and a few chips settle along the edge after the opening stops.",
+    "lighting": "Keep the scene's approved Golden Pencil lighting. Give the seam a narrow local glow and test it against Leo's sleeve and face in the reaction angle.",
+    "staging": "Show scale with Leo and the floor, then use his eyeline to lead into the effect. Show a matched step through the sill in profile."
+  },
+  "shots": [
+    {
+      "id": "portal-reveal",
+      "story_beat": "A familiar space changes while Leo is still deciding whether to approach.",
+      "camera": "Low three-quarter wide. Hold through the seam's movement so the opening reads against the stationary corridor.",
+      "performance": "Leo plants his front foot, looks at the base of the seam, then raises his gaze as the planes draw apart.",
+      "review": "At phone size, can you see the opening form and tell where Leo stands relative to it?",
+      "references": ["solo-gate", "endgame-edge"]
+    },
+    {
+      "id": "portal-reaction",
+      "story_beat": "Leo realizes he can see the other side and chooses to approach.",
+      "camera": "Use a medium reaction angle that keeps his face clear of the lit edge.",
+      "performance": "Widen his eyes and open his mouth slightly. Hold the surprise until he checks the far side, then shift his weight forward.",
+      "review": "Do the eyes lead the weight shift, and does the reaction read through the effect?",
+      "references": ["solo-gate", "pixar-threshold"]
+    },
+    {
+      "id": "portal-step",
+      "story_beat": "Leo commits and crosses on camera.",
+      "camera": "Use a stable profile insert that keeps the sill and the near foot on screen.",
+      "performance": "Lead with the hand and commit the foot on the next beat.",
+      "review": "Can you see the near foot clear the sill and plant on the other side without glow covering the contact point?",
+      "references": ["pixar-threshold", "endgame-edge"]
+    }
+  ]
+}

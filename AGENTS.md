@@ -6,6 +6,8 @@ Use Golden Pencil shots 1–4 as the primary reference for graphics, lighting, a
 
 Read `docs/character-assets.md` when preparing characters or directing expressions. Reuse the established LeoBlox look for returning characters. Source new avatar items from the Roblox Avatar Marketplace and compose new face textures from PaintRig-InfEdit where the prepared scene needs them.
 
+When adding a new hero effect, prop, setting, costume, or reveal, use `docs/visual-research.md` to research actual images or frames before finalizing the design and blocking. Record what you saw, what to adapt, and how to review the resulting shot. Keep the visual sources in the director brief when they inform the shot.
+
 1. Draft the shot JSON with a story change, visible action, emotion, first point of attention, and camera motivation per shot. Reuse the established asset, face, and lighting setup. Keep explicit decisions about what readiness, contact, and reaction look like.
 2. Run `validate`, then `audit` on the existing `.blend` to get measurable evidence. Build to a new `.blend` when you have pose, camera, or reach edits. Keep baseline files local. Use real fixture names from `inspect`.
 3. Re-audit and compare the look. Render beat frames, then review motion at playback speed. Look at the images or video yourself. A successful command or a centered anchor cannot show whether the performance is readable.

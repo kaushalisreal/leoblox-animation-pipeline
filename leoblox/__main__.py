@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .moodboard import markdown_board, validate_moodboard
 from .plan import cues_from_srt, load, validate, write
 
 
@@ -19,11 +20,15 @@ def main():
     transcript.add_argument("--first-frame", type=int, default=1)
     verify = sub.add_parser("validate", help="Validate the complete direction plan")
     verify.add_argument("plan", type=Path)
+    moodboard = sub.add_parser("moodboard", help="Validate visual research and optionally export a Markdown board")
+    moodboard.add_argument("board", type=Path)
+    moodboard.add_argument("--out", type=Path)
     brief = sub.add_parser("brief", help="Collect local script, voice-over cues, and Blender inventory for the director")
     brief.add_argument("--script", type=Path, required=True)
     brief.add_argument("--cues", type=Path, required=True)
     brief.add_argument("--inventory", type=Path, required=True)
     brief.add_argument("--out", type=Path, required=True)
+    brief.add_argument("--moodboard", type=Path, help="Add validated visual research to the directing brief")
     brief.add_argument("--look-reference", default="golden_pencil_opening",
                        help="Graphics reference (defaults to the first four Golden Pencil shots)")
     brief.add_argument("--action-reference", action="append", help="Action reference ID. Repeat to select multiple sets.")
@@ -48,6 +53,15 @@ def main():
         write(args.out, {"fps": args.fps, "first_frame": args.first_frame,
                          "cues": cues_from_srt(args.srt, args.fps, args.first_frame)})
         return 0
+    if args.command == "moodboard":
+        board = validate_moodboard(load(args.board))
+        if args.out:
+            if args.out.suffix.lower() != ".md" or args.out.resolve() == args.board.resolve():
+                parser.error("Choose a separate .md output for the review board")
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(markdown_board(board), encoding="utf-8")
+        print(f"Valid moodboard: {args.board}")
+        return 0
     if args.command == "brief":
         inventory = load(args.inventory)
         cues = load(args.cues)
@@ -66,6 +80,11 @@ def main():
             parser.error(f"Choose action references from {', '.join(actions)}")
         context["look_reference"] = graphics[args.look_reference]
         context["action_references"] = [actions[key] for key in action_ids]
+        if args.moodboard:
+            board = validate_moodboard(load(args.moodboard))
+            if board["look_reference"] != args.look_reference:
+                parser.error("The moodboard and brief must use the same graphics reference")
+            context["moodboard"] = board
         write(args.out, context)
         return 0
     if getattr(args, "plan", None) is not None:

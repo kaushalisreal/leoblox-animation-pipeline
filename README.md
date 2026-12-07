@@ -55,6 +55,16 @@ Review images are indexed by shot, source frame, and beat in `review/index.json`
 
 `audit` returns `2` when an authored check needs review. That is expected on the plaza's original touch. The look comparison returns `2` if a monitored section differs. A successful audit is evidence about the checks you specified. Review the rendered image and motion to approve the shot.
 
+## Research a new design or shot
+
+In Claude Code, run `/visual-research` and describe the effect, prop, location, or reveal. Claude searches for real film, anime, art, or design imagery, opens the relevant frames, and records the visual decisions that apply to your scene. The board keeps Golden Pencil as the graphics baseline and connects outside ideas to your own design and staging.
+
+```powershell
+python -m leoblox moodboard examples/portal-moodboard.json --out build/portal/moodboard.md
+```
+
+Add `--moodboard <board.json>` when generating a director brief to include that research in the shot-planning context. [Research workflow](docs/visual-research.md) · [Portal example](examples/portal-moodboard.json)
+
 ## Start with a new script
 
 ```powershell
