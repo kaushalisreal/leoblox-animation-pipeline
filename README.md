@@ -1,0 +1,52 @@
+# LeoBlox Animation Pipeline
+
+Build, direct, and review Roblox-style shots in Blender using your existing R15 rigs, faces, set dressing, and Eevee look. The pipeline combines a local script and timed transcript with a shot plan, applies explicit camera and pose directions on a new `.blend`, and verifies important actions on the evaluated scene.
+
+## Setup
+
+- Python 3.10 or later. Blender 5.2 verified with its bundled NumPy. Use FFmpeg for optional motion previews.
+- Assemble the character in your existing workflow. Start with the Roblox skin, hair meshes, and clothes textures you use for the character. Apply your existing Blender rig and face library, and save one prepared scene per lighting setup. Keep original assets, face tools, and scene files locally. Use Blender's **File → External Data → Report Missing Files** and pack or resolve the textures before rendering.
+- For the example, use the Part 1 animation-pack copy of `S01 Plaza hook (shots 3-7) ANIM.blend`. The separate Shadow Leo hook uses its own lighting profile and will need its own plan and baseline. The example uses the saved 30 fps frame clock with half-frame samples for the contact audit and reach bake.
+
+## Run the plaza example
+
+From the repo root in PowerShell, set `$blender` and `$scene` to your local paths.
+
+```powershell
+$blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+$scene = 'C:/path/to/S01 Plaza hook (shots 3-7) ANIM.blend'
+$plan = 'examples/plaza.json'
+
+python -m leoblox validate $plan
+python -m leoblox inspect --blender $blender --blend $scene --out build/plaza/source.json
+python -m leoblox audit --blender $blender --blend $scene --plan $plan --out build/plaza/before.json
+
+python -m leoblox build --blender $blender --blend $scene --plan $plan --out build/plaza/candidate.blend
+python -m leoblox compare-look --blender $blender --blend build/plaza/candidate.blend --baseline build/plaza/source.json --out build/plaza/look.json
+python -m leoblox audit --blender $blender --blend build/plaza/candidate.blend --plan $plan --out build/plaza/after.json
+python -m leoblox preview --blender $blender --blend build/plaza/candidate.blend --plan $plan --out build/plaza/review
+```
+
+Review images are indexed by shot, source frame, and beat in `review/index.json`. Add `--motion` to render contiguous PNG frames plus an MP4 per shot at the scene's native frame rate. This review clip is silent. The shot plan keeps the audio cues ready for editorial. All work products are in ignored folders by default.
+
+`audit` returns `2` when an authored check needs review. That is expected on the plaza's original touch. The look comparison returns `2` if a monitored section differs. A successful audit is evidence about the checks you specified. Review the rendered image and motion to approve the shot.
+
+## Start with a new script
+
+```powershell
+python -m leoblox transcript local/voiceover.srt build/project/cues.json --fps 30 --first-frame 1
+python -m leoblox inspect --blender $blender --blend $scene --out build/project/source.json
+python -m leoblox brief --script local/script.txt --cues build/project/cues.json --inventory build/project/source.json --out build/project/director.json
+```
+
+Open this repo in Claude Code so it picks up `CLAUDE.md`, then point it at `director.json`, [the directing workflow](docs/direction.md), and [the plaza shot plan](examples/plaza.json). The brief captures your actual timing and names from Blender. Claude proposes the staging and the shot plan. The Blender commands verify it locally. See [research and sources](docs/research.md) and [the Scene 1 pilot results](docs/plaza-pilot.md).
+
+## Plan fields and limits
+
+- Shot ranges are `[start, end)` on the Blender timeline. Check windows include both endpoints and support half frames. `beats` name the frames to render and give animation, VFX, and editorial a shared cue.
+- Framing checks project an object origin or bone endpoint into the camera. `tolerance` is the fraction of each edge to reserve. Set `occlusion: true` to check for an intervening mesh and give it an `ignore` array for transparent or decorative geometry you have reviewed. Ray tests do not model material transparency, depth of field, or the visibility of an entire silhouette.
+- Contact checks compare two anchors, or compare a bone or object anchor to an evaluated prop surface using `surface: true`. A bone anchor can name `head_tail` and an optional bone-local `offset`. Distances are in Blender units. `mode: "any"` suits a single touch in a narrow window. The default checks every sample in the window, which suits a hold. The anchor is a proxy, so a rendered view is part of contact review.
+- A `plant` check compares a foot anchor to its position at the start of the authored interval. Use short known planted intervals, not a full walk cycle. This version measures drift and provides a hand-reach solver. It does not auto-lock feet.
+- A `reaches` entry takes a contact check label, a `[start, peak, end]` ramp, the FK rotation bones to use, and a per-bone `max_degrees`. It layers a bounded correction onto a baked FK action and keeps the first and last poses. It leaves live IK and active NLA rigs for their native controls. Use `pose_keys` for individually authored channels, with Euler rotations in radians or quaternions in Blender `w,x,y,z` order.
+- `camera_keys` describe position, look-at target, and lens per key. A camera override requires the existing shot boundary markers (or the scene end). It creates a new camera in the candidate, using the source camera data as a starting point. Use one key for a locked camera and several for motion. Review focus and lens behavior on the camera copy.
+- `build` compares the saved scene's evaluated light values at integer frames, appearance settings, and world, compositor, and material graph snapshots before saving. This guards the settings the tool inspects. Moving a character can still change its shadows or how it catches light. Use baseline/candidate previews to judge the result under the original lighting.

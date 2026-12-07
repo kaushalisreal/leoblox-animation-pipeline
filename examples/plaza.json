@@ -1,0 +1,47 @@
+{
+  "fps": 30,
+  "sample_step": 0.5,
+  "shots": [
+    {
+      "id": "P1.S01.03",
+      "start": 78,
+      "end": 108,
+      "voice_over": "मतलब एक element stone छू लो",
+      "story_change": "Leo notices the stone and decides to approach it.",
+      "emotion": "Casual amusement becomes curiosity. Let the eyes find the stone before the body follows.",
+      "observable_action": "Two distinct footfalls carry Leo toward the stone. His pace slows as his hand starts to rise.",
+      "viewer_focus": "Start on Leo's profile, then let his eyeline and the gap between his hand and the stone pull attention to the target.",
+      "framing": "Medium profile. Keep both Leo's facing direction and the stone's position legible.",
+      "camera_reason": "The existing slow push narrows attention as Leo commits to approaching the stone.",
+      "continuity": "Carry the same reaching hand and screen direction into the following insert.",
+      "sound": "Plaza ambience recedes under the stone's hum.",
+      "beats": [{"name": "notice", "frame": 84}, {"name": "approach", "frame": 94}, {"name": "reach_begins", "frame": 105}],
+      "checks": [
+        {"kind": "framing", "label": "Leo's head stays in frame during approach", "frames": [84, 105], "anchor": {"object": "Leo_Rig", "bone": "Head"}, "tolerance": 0.04},
+        {"kind": "framing", "label": "Stone stays in frame before the cut", "frames": [99, 107.5], "anchor": {"object": "P1_Stone_Root"}, "tolerance": 0.04}
+      ]
+    },
+    {
+      "id": "P1.S01.04",
+      "start": 108,
+      "end": 144,
+      "voice_over": "मतलब एक element stone छू लो",
+      "story_change": "Leo touches the stone and the stone responds.",
+      "emotion": "Curiosity turns to surprise. Let the hand stop briefly before it recoils.",
+      "observable_action": "Show the gap close, show contact, then show the ripple crossing the hand.",
+      "viewer_focus": "The point of contact between the hand and the near face of the stone.",
+      "framing": "Locked close-up from a slightly higher and more frontal angle. Keep Leo's arm, the hand edge, and the near stone face visible through the aura.",
+      "camera_reason": "Holding still gives the viewer a stable reference for the small touch. The alternate framing leaves room around Leo's arm and shows more of his reaction.",
+      "continuity": "The entering hand, movement direction, and stone pose match the preceding profile.",
+      "sound": "Glass tick at orb_touch, then the start of the rumble after the visible response.",
+      "beats": [{"name": "gap", "frame": 116}, {"name": "orb_touch", "frame": 122}, {"name": "wrist_reaction", "frame": 125}],
+      "checks": [
+        {"kind": "contact", "label": "Wrist tip reaches the stone surface around orb_touch", "frames": [121.5, 122.5], "anchor": {"object": "Leo_Rig", "bone": "R.Wrist", "head_tail": "tail"}, "target": {"object": "P1_HeroShadowStone"}, "surface": true, "mode": "any", "tolerance": 0.035},
+        {"kind": "framing", "label": "Wrist tip is on screen around orb_touch", "frames": [121.5, 122.5], "anchor": {"object": "Leo_Rig", "bone": "R.Wrist", "head_tail": "tail"}, "tolerance": 0.05},
+        {"kind": "framing", "label": "Stone center is on screen around orb_touch", "frames": [121.5, 122.5], "anchor": {"object": "P1_Stone_Root"}, "tolerance": 0.05}
+      ],
+      "reaches": [{"check": "Wrist tip reaches the stone surface around orb_touch", "frames": [118, 122, 127], "bones": ["R.Upper.Arm", "R.Lower.Arm"], "max_degrees": 28}],
+      "camera_keys": [{"frame": 108, "location": [-0.99, -3.50, 2.03], "look_at": [-1.43, -1.77, 1.73], "lens": 44}]
+    }
+  ]
+}
