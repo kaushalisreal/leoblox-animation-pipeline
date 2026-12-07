@@ -6,9 +6,18 @@ Build, direct, and review Roblox-style shots in Blender using your existing R15 
 
 - Python 3.10 or later. Blender 5.2 verified with its bundled NumPy. Use FFmpeg for optional motion previews.
 - Assemble the character in your existing workflow. Start with the Roblox skin, hair meshes, and clothes textures you use for the character. Apply your existing Blender rig and face library, and save one prepared scene per lighting setup. Keep original assets, face tools, and scene files locally. Use Blender's **File → External Data → Report Missing Files** and pack or resolve the textures before rendering.
-- For the example, use the Part 1 animation-pack copy of `S01 Plaza hook (shots 3-7) ANIM.blend`. The separate Shadow Leo hook uses its own lighting profile and will need its own plan and baseline. The example uses the saved 30 fps frame clock with half-frame samples for the contact audit and reach bake.
+- Use the first three Golden Pencil parking-lot shots from the finished cut for graphics and lighting. Use the Elemental Power opening and plaza shots for action and camera direction. [Reference guide](docs/look-references.md)
 
-## Run the plaza example
+## Preview the Elemental Power opening action reference
+
+```powershell
+$blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+$hook = 'C:/path/to/S00 Hook (shots 1-3) V7.blend'
+python -m leoblox inspect --blender $blender --blend $hook --out build/elemental-hook/source.json
+python -m leoblox preview --blender $blender --blend $hook --plan examples/elemental-hook.json --out build/elemental-hook/review
+```
+
+## Run the optional plaza contact test
 
 From the repo root in PowerShell, set `$blender` and `$scene` to your local paths.
 
@@ -39,7 +48,7 @@ python -m leoblox inspect --blender $blender --blend $scene --out build/project/
 python -m leoblox brief --script local/script.txt --cues build/project/cues.json --inventory build/project/source.json --out build/project/director.json
 ```
 
-Open this repo in Claude Code so it picks up `CLAUDE.md`, then point it at `director.json`, [the directing workflow](docs/direction.md), and [the plaza shot plan](examples/plaza.json). The brief captures your actual timing and names from Blender. Claude proposes the staging and the shot plan. The Blender commands verify it locally. See [research and sources](docs/research.md) and [the Scene 1 pilot results](docs/plaza-pilot.md).
+Open this repo in Claude Code so it picks up `CLAUDE.md`, then point it at `director.json`, [the directing workflow](docs/direction.md), and [the opening hook shot plan](examples/elemental-hook.json). The brief defaults to Golden Pencil for graphics and includes the two action reference sets. Attach Golden Pencil frames for visual matching. See [research and sources](docs/research.md) and [the plaza contact test](docs/plaza-pilot.md).
 
 ## Plan fields and limits
 

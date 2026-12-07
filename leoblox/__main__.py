@@ -24,6 +24,11 @@ def main():
     brief.add_argument("--cues", type=Path, required=True)
     brief.add_argument("--inventory", type=Path, required=True)
     brief.add_argument("--out", type=Path, required=True)
+    brief.add_argument("--look-reference", default="golden_pencil_opening",
+                       help="Graphics reference (defaults to the first three Golden Pencil shots)")
+    brief.add_argument("--action-reference", action="append", help="Action reference ID. Repeat to select multiple sets.")
+    brief.add_argument("--reference-catalog", type=Path,
+                       default=Path(__file__).resolve().parents[1] / "examples" / "look-references.json")
     for command in ("inspect", "audit", "build", "preview", "compare-look"):
         item = sub.add_parser(command)
         item.add_argument("--blender", default="blender")
@@ -47,8 +52,19 @@ def main():
         cues = load(args.cues)
         if abs(inventory["fps"] - cues["fps"]) > 0.001:
             parser.error("Voice-over cue FPS and scene FPS differ")
-        write(args.out, {"script": args.script.read_text(encoding="utf-8-sig"), "voice_over": cues,
-                         "scene": {k: v for k, v in inventory.items() if k not in {"look", "external_libraries"}}})
+        context = {"script": args.script.read_text(encoding="utf-8-sig"), "voice_over": cues,
+                   "scene": {k: v for k, v in inventory.items() if k not in {"look", "external_libraries"}}}
+        catalog = load(args.reference_catalog)["reference_sets"]
+        graphics = {item["id"]: item for item in catalog if item["purpose"] == "graphics"}
+        actions = {item["id"]: item for item in catalog if item["purpose"] == "action"}
+        if args.look_reference not in graphics:
+            parser.error(f"Choose a graphics reference from {', '.join(graphics)}")
+        action_ids = args.action_reference or list(actions)
+        if any(key not in actions for key in action_ids):
+            parser.error(f"Choose action references from {', '.join(actions)}")
+        context["look_reference"] = graphics[args.look_reference]
+        context["action_references"] = [actions[key] for key in action_ids]
+        write(args.out, context)
         return 0
     if getattr(args, "plan", None) is not None:
         validate(load(args.plan))

@@ -1,4 +1,6 @@
-# Scene 1 pilot
+# Plaza contact test
+
+This test covers shots 3–7 from the separate plaza file, with the test plan focused on the walk-up and orb touch. The project's look references are documented in [Opening-shot references](look-references.md).
 
 Verified with Blender 5.2.3 on the Part 1 animation-pack version of the Stonevale plaza scene. The plan covers the walk-up and orb touch. Frame 122 is the planned touch and glass tick.
 

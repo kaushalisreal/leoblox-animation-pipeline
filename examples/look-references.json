@@ -1,0 +1,40 @@
+{
+  "reference_sets": [
+    {
+      "id": "elemental_power_hook",
+      "purpose": "action",
+      "description": "Use the Shadow Leo hook for the power buildup, low wide, eyes, and reactor reveal. Source lighting is for playback of the reference footage only.",
+      "source_folder": "Part 1 Blender Shots/Part1_ANIM_Pack_S01-S11",
+      "fps": 30,
+      "shots": [
+        {"id": "low_wide", "file": "S00 Hook (shots 1-3) V7.blend", "camera": "01.01 Low wide", "start": 1, "end": 52, "sample": 28},
+        {"id": "eyes", "file": "S00 Hook (shots 1-3) V7.blend", "camera": "01.02 Eyes", "start": 52, "end": 61, "sample": 55},
+        {"id": "reactor", "file": "S00 Hook (shots 1-3) V7.blend", "camera": "01.03 Reactor", "start": 61, "end": 78, "sample": 70}
+      ]
+    },
+    {
+      "id": "plaza_actions",
+      "purpose": "action",
+      "description": "Use the walk-up and orb touch for approach, reach, contact timing and reaction.",
+      "source_folder": "Part 1 Blender Shots/Part1_ANIM_Pack_S01-S11",
+      "fps": 30,
+      "shots": [
+        {"id": "walk_up", "file": "S01 Plaza hook (shots 3-7) ANIM.blend", "camera": "P1.S01.03", "start": 78, "end": 108, "sample": 94},
+        {"id": "orb_touch", "file": "S01 Plaza hook (shots 3-7) ANIM.blend", "camera": "P1.S01.04", "start": 108, "end": 144, "sample": 122}
+      ]
+    },
+    {
+      "id": "golden_pencil_opening",
+      "purpose": "graphics",
+      "description": "Parking-lot shots 1–3. Use the finished editorial cut as the appearance reference and the matching Blender files for staging.",
+      "source_folder": "Golden_Pencil_All_81_Shots_1080p60/scenes_anim",
+      "picture_reference": "Golden_Pencil_v6_Final.mp4",
+      "fps": 60,
+      "shots": [
+        {"id": "S01", "file": "anim_S01_parking_lot.blend", "camera": "Cam_S01", "start": 1, "end": 109, "sample": 54},
+        {"id": "S02", "file": "anim_S02_parking_lot.blend", "camera": "Cam_S02", "start": 109, "end": 189, "sample": 149},
+        {"id": "S03", "file": "anim_S03_parking_lot.blend", "camera": "Cam_S03", "start": 189, "end": 242, "sample": 216}
+      ]
+    }
+  ]
+}

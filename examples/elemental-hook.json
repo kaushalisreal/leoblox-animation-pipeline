@@ -1,0 +1,45 @@
+{
+  "fps": 30,
+  "sample_step": 0.5,
+  "shots": [
+    {
+      "id": "elemental.01", "start": 1, "end": 52,
+      "voice_over": "इस town में कोई भी elemental power पा सकता है",
+      "story_change": "The hook establishes Shadow Leo as the center of the power reveal.",
+      "emotion": "Intensity and surprise. Read the posture before the glow.",
+      "observable_action": "Leo raises his hand as the aura builds around him.",
+      "viewer_focus": "Leo's silhouette and raised hand.",
+      "framing": "Use the saved 01.01 Low wide camera.",
+      "camera_reason": "The low wide establishes the cast and gives the rise of the hand room to read.",
+      "continuity": "Keep Shadow Leo centered going into the detail cuts.",
+      "sound": "Review the existing opening power swell against the VO.",
+      "beats": [{"name": "shadow_leo_wide", "frame": 28}]
+    },
+    {
+      "id": "elemental.02", "start": 52, "end": 61,
+      "voice_over": "इस town में कोई भी elemental power पा सकता है",
+      "story_change": "The shot moves from the overall power reveal to its effect on Leo.",
+      "emotion": "Focused intensity in the face.",
+      "observable_action": "The eye glow and eye flames become the readable detail.",
+      "viewer_focus": "Leo's eyes.",
+      "framing": "Use the saved 01.02 Eyes camera.",
+      "camera_reason": "The tight cut isolates the eyes at the peak of the reveal.",
+      "continuity": "Carry violet energy through the cut to the reactor.",
+      "sound": "Review the existing emphasis across the insert.",
+      "beats": [{"name": "eye_flare", "frame": 55}]
+    },
+    {
+      "id": "elemental.03", "start": 61, "end": 78,
+      "voice_over": "इस town में कोई भी elemental power पा सकता है",
+      "story_change": "The reactor becomes the final visual detail before the story moves on.",
+      "emotion": "Build tension into the transition.",
+      "observable_action": "The chest reactor pulses.",
+      "viewer_focus": "The reactor core and ring.",
+      "framing": "Use the saved 01.03 Reactor camera.",
+      "camera_reason": "A dedicated insert makes the core readable after the eye cut.",
+      "continuity": "Preserve the reactor silhouette and color for its later appearance.",
+      "sound": "Review the existing reactor accent against the cut.",
+      "beats": [{"name": "reactor_insert", "frame": 70}]
+    }
+  ]
+}
